@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="Assistente pessoal Jarvis para Android">
+<link rel="manifest" href="manifest.webmanifest">
+<title>JARVIS • Assistente</title>
+<style>
+:root{color-scheme:dark;--bg:#050b14;--panel:#0b1726;--line:#18334b;--cyan:#45d7ff;--muted:#9bb2c7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 12%,#102b42 0,#050b14 48%);color:#eaf7ff;font:16px system-ui, sans-serif;min-height:100vh}
+main{max-width:720px;margin:auto;padding:24px 16px 36px;display:flex;flex-direction:column;min-height:100vh}
+header{text-align:center;padding:12px 0 22px} .eyebrow{letter-spacing:.28em;color:var(--cyan);font-size:11px}
+h1{font-size:34px;letter-spacing:.18em;margin:7px 0 4px} .sub{color:var(--muted);font-size:13px}
+.orb-wrap{display:grid;place-items:center;padding:14px 0 22px}
+.orb{width:156px;height:156px;border-radius:50%;border:1px solid #2a7795;background:radial-gradient(circle,#1c6583 0,#0d2a43 48%,#07111f 72%);box-shadow:0 0 25px #1b9fc955,inset 0 0 30px #36cfff33;display:grid;place-items:center;color:#c8f5ff;font-size:38px}
+.orb.listening{animation:pulse 1s infinite alternate;box-shadow:0 0 35px #45d7ff}
+@keyframes pulse{to{transform:scale(1.05);filter:brightness(1.35)}}
+.status{text-align:center;color:var(--cyan);font-size:13px;min-height:22px}
+.card{background:#091522dd;border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+#log{height:230px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.msg{padding:10px 12px;border-radius:13px;max-width:88%;white-space:pre-wrap;line-height:1.4}
+.user{align-self:flex-end;background:#123e56}.bot{align-self:flex-start;background:#142333;border:1px solid #203c51}
+.controls{display:flex;gap:9px;flex-wrap:wrap}
+button{border:1px solid #28617a;background:#102a3e;color:#eafaff;border-radius:13px;padding:12px 15px;font:600 14px system-ui;cursor:pointer}
+button.primary{background:#087ba0;border-color:#31c9f4;flex:1}
+button:disabled{opacity:.45}
+form{display:flex;gap:8px}input{min-width:0;flex:1;background:#07111d;color:white;border:1px solid var(--line);border-radius:12px;padding:13px;font:16px system-ui}
+.note{color:var(--muted);font-size:12px;line-height:1.5}
+footer{margin-top:auto;padding-top:16px}
+</style>
+</head>
+<body>
+<main>
+<header><div class="eyebrow">SISTEMA PESSOAL</div><h1>J.A.R.V.I.S.</h1><div class="sub">Interface experimental • Android • Português</div></header>
+<div class="orb-wrap"><div id="orb" class="orb" aria-label="JARVIS">◉</div></div>
+<div id="status" class="status" aria-live="polite">Sistema pronto. Toque no microfone ou digite.</div>
+<section class="card"><div id="log" aria-live="polite"><div class="msg bot">Olá! Sou a interface inicial do Jarvis. Posso falar a hora, a data e responder a comandos básicos. A conexão com uma IA online será adicionada quando um serviço seguro for configurado.</div></div></section>
+<form id="chat"><input id="entry" autocomplete="off" placeholder="Escreva para o Jarvis…" aria-label="Mensagem"><button class="primary" type="submit">Enviar</button></form>
+<section class="card">
+<div class="controls">
+<button id="mic">🎙 Falar</button><button id="stop">Parar voz</button><button id="speak">🔊 Repetir última resposta</button>
+</div>
+</section>
+<footer class="note">Esta versão inicial não envia suas conversas a um servidor e não contém IA generativa online. O reconhecimento de voz depende do navegador e pode exigir internet. Não é um app oficial do OpenJarvis.</footer>
+</main>
+<script src="app.js"></script>
+</body></html>

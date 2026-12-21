@@ -1,0 +1,26 @@
+# JARVIS para POCO C75 — pacote inicial
+
+## O que esta versão faz
+- Interface instalável como PWA quando hospedada em HTTPS.
+- Entrada por texto.
+- Reconhecimento de voz, se o navegador Android oferecer suporte.
+- Respostas faladas em português.
+- Comandos básicos locais: hora, data, cumprimentos e ajuda.
+- Cache básico para abrir a interface depois da primeira visita.
+
+## Limitações importantes
+Esta é uma versão inicial de interface, NÃO o OpenJarvis oficial e ainda NÃO está conectada a uma IA online. Não contém chave de API. Não coloque chaves secretas dentro de `app.js`; uma integração de IA real exige um backend seguro.
+
+O reconhecimento de voz pode depender do Chrome/serviço de voz e de internet. A ativação contínua por palavra de ativação ("Hey Jarvis") em segundo plano não é fornecida por esta PWA.
+
+## Publicação e instalação pelo próprio Android
+1. Extraia este ZIP no telefone.
+2. Publique os arquivos em um serviço de hospedagem estática que forneça HTTPS (por exemplo, GitHub Pages).
+3. Abra o endereço HTTPS no Chrome do POCO C75.
+4. Menu ⋮ > **Instalar app** ou **Adicionar à tela inicial**.
+5. Permita o microfone quando o Chrome solicitar.
+
+Um PWA não pode ser instalado diretamente abrindo `index.html` como arquivo local: precisa de um endereço HTTPS para o manifesto e o service worker.
+
+## Teste
+Abra o endereço publicado e experimente digitar "Que horas são?" ou tocar em **Falar** e dizer "Que dia é hoje?".
